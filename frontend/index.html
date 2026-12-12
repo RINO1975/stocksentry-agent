@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockSentry Agent — Agentic Tokenized-Stock Portfolio (Base Sepolia)</title>
+<style>
+  :root{--bg:#0a0e17;--card:#121a2b;--line:#1f2b44;--txt:#e8eefc;--mut:#8fa3c8;--acc:#4f8cff;--grn:#2fd68f;--red:#ff6b7a}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:32px;margin:0}.sub{color:var(--mut);margin:6px 0 4px}
+  .badge{display:inline-block;background:#1b2b4d;color:#9db9ff;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:13px;margin:8px 6px 0 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 8px;font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+  .big{font-size:30px;font-weight:700}.pos{color:var(--grn)}.neg{color:var(--red)}
+  .bar{height:10px;background:#0d1526;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--grn))}
+  table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:14px}
+  th{color:var(--mut);font-weight:600}a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+  .mono{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all}
+  .disc{margin-top:26px;color:var(--mut);font-size:13px;border:1px dashed var(--line);border-radius:12px;padding:14px}
+  button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:15px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🛡️ StockSentry Agent</h1>
+  <p class="sub">An autonomous agent that manages a tokenized-stock portfolio on Base — momentum-weighted allocation, hard guardrails, every decision logged on-chain.</p>
+  <span class="badge">Base Sepolia testnet</span><span class="badge">Agentic Stock Finance</span><span class="badge">Mock assets only</span>
+
+  <div class="grid">
+    <div class="card"><h3>Portfolio value</h3><div class="big" id="value">…</div><div class="sub" id="idle"></div></div>
+    <div class="card"><h3>Agent decisions</h3><div class="big" id="decisions">…</div><div class="sub">rebalances executed on-chain</div></div>
+    <div class="card"><h3>Guardrails</h3><div class="big" id="guard">…</div><div class="sub">max 50% per asset · pause at −20% drawdown</div></div>
+  </div>
+
+  <h2 style="margin-top:30px">Mock stock positions</h2>
+  <div class="grid" id="stocks"></div>
+
+  <h2 style="margin-top:30px">Decision log (on-chain)</h2>
+  <div class="card"><table><thead><tr><th>#</th><th>Time (UTC)</th><th>Weights tAAPL / tNVDA / tTSLA</th><th>Momentum (bps)</th><th>Value after</th><th>Reason</th></tr></thead>
+  <tbody id="log"><tr><td colspan="6">Loading from Base Sepolia…</td></tr></tbody></table></div>
+
+  <h2 style="margin-top:30px">Contracts</h2>
+  <div class="card mono" id="contracts"></div>
+
+  <p style="margin-top:22px"><button onclick="load()">↻ Refresh from chain</button></p>
+
+  <div class="disc"><strong>Testnet-only disclaimer:</strong> StockSentry runs exclusively on Base Sepolia testnet with mock tokens (tAAPL, tNVDA, tTSLA, mUSD). These are not securities, confer no rights in any public company, and have no monetary value. Nothing here is an offer to sell or a solicitation to buy any security or tokenized stock. Not for US users. Built for the Base Stocks Maxxing Season.</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+const RPC = "https://sepolia.base.org";
+const ADDR = {
+  MockUSD: "0xC55e53810fAdC4496421304945114d2d71B5843A",
+  tAAPL: "0xdC2d4B087C94C7BD0f48b15b2be92aB8c766C00C",
+  tNVDA: "0xE456649a244b9ad823FcB20473dBD232aC1f07Bf",
+  tTSLA: "0x3c61C4C5D4C5579C5E43901E755fc0b881856eB7",
+  MockStockOracle: "0xc9f38C45544751Dc730221cfdE1752f1C4b22BBA",
+  AgentVault: "0x7aD2Ed89E0e691Ba8Df062E2387Bdb4aDa4D8859",
+};
+const TICKERS = ["tAAPL", "tNVDA", "tTSLA"];
+const VAULT_ABI = [
+  "function portfolioValue() view returns (uint256)",
+  "function holdings() view returns (address[], uint256[])",
+  "function decisionCount() view returns (uint256)",
+  "function getDecision(uint256) view returns (uint256,uint256,uint16[],int256[],uint8)",
+  "function paused() view returns (bool)",
+];
+const ORACLE_ABI = ["function priceOf(address) view returns (uint256)", "function momentumBps(address) view returns (int256)"];
+const ERC20_ABI = ["function balanceOf(address) view returns (uint256)"];
+const fmt = (n, d=2) => Number(n).toLocaleString("en-US", {maximumFractionDigits: d, minimumFractionDigits: d});
+
+async function load() {
+  const p = new ethers.JsonRpcProvider(RPC, 84532);
+  const vault = new ethers.Contract(ADDR.AgentVault, VAULT_ABI, p);
+  const oracle = new ethers.Contract(ADDR.MockStockOracle, ORACLE_ABI, p);
+  const usd = new ethers.Contract(ADDR.MockUSD, ERC20_ABI, p);
+
+  const [value, idle, paused, dc, holdings] = await Promise.all([
+    vault.portfolioValue(), usd.balanceOf(ADDR.AgentVault), vault.paused(),
+    vault.decisionCount(), vault.holdings(),
+  ]);
+  document.getElementById("value").textContent = "$" + fmt(ethers.formatEther(value));
+  document.getElementById("idle").textContent = "idle mUSD: $" + fmt(ethers.formatEther(idle));
+  document.getElementById("decisions").textContent = dc.toString();
+  document.getElementById("guard").innerHTML = paused ? '<span class="neg">PAUSED</span>' : '<span class="pos">ACTIVE</span>';
+
+  const total = Number(ethers.formatEther(value));
+  let cards = "";
+  for (let i = 0; i < 3; i++) {
+    const [price, mom] = await Promise.all([oracle.priceOf(ADDR[TICKERS[i]]), oracle.momentumBps(ADDR[TICKERS[i]])]);
+    const bal = Number(ethers.formatEther(holdings[1][i]));
+    const usdVal = bal * Number(price) / 1e8;
+    const pct = total ? usdVal / total * 100 : 0;
+    const m = Number(mom) / 100;
+    cards += `<div class="card"><h3>${TICKERS[i]} · mock</h3>
+      <div class="big">$${fmt(Number(price)/1e8)}</div>
+      <div class="${m>=0?'pos':'neg'}">momentum ${m>=0?'+':''}${fmt(m)}%</div>
+      <div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div>
+      <div class="sub">${fmt(bal,4)} shares · $${fmt(usdVal)} · ${fmt(pct,1)}% of portfolio</div></div>`;
+  }
+  document.getElementById("stocks").innerHTML = cards;
+
+  let rows = "";
+  for (let i = 0; i < Number(dc); i++) {
+    const d = await vault.getDecision(i);
+    rows += `<tr><td>${i+1}</td><td>${new Date(Number(d[0])*1000).toISOString().replace('T',' ').slice(0,19)}</td>
+      <td>${d[2].map(w => fmt(Number(w)/100,1)+'%').join(' / ')}</td>
+      <td>${d[3].map(m => (Number(m)>=0?'+':'')+m.toString()).join(' / ')}</td>
+      <td>$${fmt(ethers.formatEther(d[1]))}</td>
+      <td>${Number(d[4])===1?'Momentum tilt':'Defensive (cash)'}</td></tr>`;
+  }
+  document.getElementById("log").innerHTML = rows || '<tr><td colspan="6">No decisions yet</td></tr>';
+
+  document.getElementById("contracts").innerHTML = Object.entries(ADDR)
+    .map(([k,v]) => `${k}: <a href="https://sepolia.basescan.org/address/${v}" target="_blank" rel="noopener">${v}</a>`).join("<br>");
+}
+load().catch(e => { document.getElementById("log").innerHTML = `<tr><td colspan="6">RPC error: ${e.message}</td></tr>`; });
+</script>
+</body>
+</html>

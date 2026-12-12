@@ -1,0 +1,1 @@
+{"name":"stocksentry-agent","version":"1.0.0","description":"Agentic tokenized-stock portfolio on Base Sepolia (testnet, mock assets)","license":"MIT","scripts":{"deploy":"node scripts/deploy.js"},"dependencies":{"ethers":"^6.0.0","solc":"0.8.28"}}

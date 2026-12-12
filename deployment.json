@@ -1,0 +1,971 @@
+{
+  "network": "Base Sepolia",
+  "chainId": 84532,
+  "deployer": "0x17df27dA2D4EAE24Cb929bdf5DE87ff23d1C2B12",
+  "contracts": {
+    "MockUSD": "0xC55e53810fAdC4496421304945114d2d71B5843A",
+    "tAAPL": "0xdC2d4B087C94C7BD0f48b15b2be92aB8c766C00C",
+    "tNVDA": "0xE456649a244b9ad823FcB20473dBD232aC1f07Bf",
+    "tTSLA": "0x3c61C4C5D4C5579C5E43901E755fc0b881856eB7",
+    "MockStockOracle": "0xc9f38C45544751Dc730221cfdE1752f1C4b22BBA",
+    "AgentVault": "0x7aD2Ed89E0e691Ba8Df062E2387Bdb4aDa4D8859"
+  },
+  "txs": {
+    "deploy_MockUSD": "0xbed1875b2de1c568ffd3870160f54d6afd9b6cbff7cd56dc2e81a509f9906c2a",
+    "deploy_tAAPL": "0x150df651b36e4695558ae483e6b2b30765877c761b2a850c12b1283d9ef85b5e",
+    "deploy_tNVDA": "0xb304d4ab2675b078245b65e9c920b2bb8939219d4ae2c623a2684e4c53960ef3",
+    "deploy_tTSLA": "0x1dcd4a4f25bc45cd8861d5a745b89033629eca02113d57b9640d96672a0a4d02",
+    "deploy_MockStockOracle": "0xaf940ae8ad13eb58249d8ab8c5ce91d61f56ee263f7a6b096a2f34ee7a45927f",
+    "deploy_AgentVault": "0x0ded678c7c0aa28e1c5aecf6795913d5afb8aed2e8a23d46a4b5731feab8154c",
+    "mint_mUSD_inventory": "0x5d9f23fb25f2257952ec88f8cf0ba37baaf1b76304cb6b044da53019f5801e92",
+    "mint_tAAPL": "0xad723f08f50f09c2b0b8ce3209aede849793c3f0ae5218de47883c621e025f9b",
+    "approve_tAAPL": "0x784a278051c3fa85e36865f530962e9b4d829abeba37e68e0b2d1caca906faf9",
+    "mint_tNVDA": "0x00339c7df0836ae37b7e349140f1caa9af74643170b636528eb561db036eff79",
+    "approve_tNVDA": "0xc67b03d4457527a2537e7feb1e2d87c9a710b0d1cae4aa5e7b7d8b6dcd9681e5",
+    "mint_tTSLA": "0x8fe25da8598b1e09004105f3969578d409c395459fb2e1b08bed11ecaa61489b",
+    "approve_tTSLA": "0x6e62d7fddc31af4e3993254d062df3c69eb496c6033649dda455d4f076818984",
+    "approve_mUSD": "0xfe67be6e1284184bc5db0981e1949899651da83d8f2843371f888c2128b12421",
+    "price_init_tAAPL": "0x6c452fea9a43402e2901b5173dab1673246e2d74bfe36c6e0455c781ac51ae2a",
+    "price_init_tNVDA": "0x073b7f948db1195ba6e80590017179b083e5d24dc90cd1f105908d9ed5cfd05e",
+    "price_init_tTSLA": "0x7cfed2d116821ede21d26c8c45a4428eca933f99cc595cfe8b4cf882dab1c089",
+    "deposit_100k_mUSD": "0x0c3cb29eaf24499ecfd818a84e77c7983b43006931f52bbb819b44b718841a99",
+    "price_r1_tAAPL": "0xc9a478634349004ba4c1a56abcfd004f849947a0c5bc2fbc7cb4f50f23242c55",
+    "price_r1_tNVDA": "0x08e951ee1705fe2a09176ab6fd68f674eb29e982c1a5e6ea960915c68fcde5e2",
+    "price_r1_tTSLA": "0x4a493c1d93668098b5377e22cc895804fb3b1e54304d605c7416c4a66d183a32",
+    "rebalance_1": "0x20d8913ed7f95592275262674574cd13b43c8412de8036adf93b37bef46eb352",
+    "price_r2_tAAPL": "0x73975baed5d1c08d1227202ad110ba192bcb71455e5ab434a2ce054fea4a986a",
+    "price_r2_tNVDA": "0x22fda42a5852cd999424573f070f33a318709755c2970598e80418dc6efaa55c",
+    "price_r2_tTSLA": "0xc012feda86b108932ac91b21acf9094a03dadf4dc295c6229b599f433abab6d5",
+    "rebalance_2": "0xdf9262af03a277b383bdea8de8edf9f70d1bcd380fdb005783fad7f32d300a79"
+  },
+  "finalState": {
+    "portfolioValueUSD": "99588.920117202559950082",
+    "idleMUSD": "16561.637415490785719757",
+    "holdings": [
+      {
+        "token": "0xdC2d4B087C94C7BD0f48b15b2be92aB8c766C00C",
+        "balance": "120.846627793129070019"
+      },
+      {
+        "token": "0xE456649a244b9ad823FcB20473dBD232aC1f07Bf",
+        "balance": "0.0"
+      },
+      {
+        "token": "0x3c61C4C5D4C5579C5E43901E755fc0b881856eB7",
+        "balance": "140.26608467211628162"
+      }
+    ],
+    "prices": {
+      "tAAPL": 275,
+      "tNVDA": 190,
+      "tTSLA": 355
+    },
+    "decisions": [
+      {
+        "id": 0,
+        "timestamp": 1797069330,
+        "portfolioValueUSD": "99999.99999999999999978",
+        "weightsBps": [
+          3243,
+          5000,
+          0
+        ],
+        "momentumBps": [
+          480,
+          1000,
+          -500
+        ],
+        "reasonCode": 1
+      },
+      {
+        "id": 1,
+        "timestamp": 1797069337,
+        "portfolioValueUSD": "99588.920117202559950082",
+        "weightsBps": [
+          3337,
+          0,
+          5000
+        ],
+        "momentumBps": [
+          496,
+          -404,
+          990
+        ],
+        "reasonCode": 1
+      }
+    ],
+    "paused": false,
+    "peakValueUSD": "99999.99999999999999978"
+  },
+  "abis": {
+    "MockERC20": [
+      {
+        "inputs": [
+          {
+            "internalType": "string",
+            "name": "name_",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "symbol_",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "owner_",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "name": "Approval",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "name": "Transfer",
+        "type": "event"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "allowance",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "approve",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "balanceOf",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "decimals",
+        "outputs": [
+          {
+            "internalType": "uint8",
+            "name": "",
+            "type": "uint8"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "mint",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "name",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "owner",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "symbol",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "totalSupply",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "transfer",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "transferFrom",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ],
+    "MockStockOracle": [
+      {
+        "inputs": [],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "token",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "oldPrice",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "newPrice",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "int256",
+            "name": "momentumBps",
+            "type": "int256"
+          }
+        ],
+        "name": "PriceUpdated",
+        "type": "event"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "token",
+            "type": "address"
+          }
+        ],
+        "name": "momentumBps",
+        "outputs": [
+          {
+            "internalType": "int256",
+            "name": "",
+            "type": "int256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "owner",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "token",
+            "type": "address"
+          }
+        ],
+        "name": "priceOf",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "quotes",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "price",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "prevPrice",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "updatedAt",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "token",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "price",
+            "type": "uint256"
+          }
+        ],
+        "name": "setPrice",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ],
+    "AgentVault": [
+      {
+        "inputs": [
+          {
+            "internalType": "contract MockERC20",
+            "name": "usd_",
+            "type": "address"
+          },
+          {
+            "internalType": "contract MockStockOracle",
+            "name": "oracle_",
+            "type": "address"
+          },
+          {
+            "internalType": "address[]",
+            "name": "stocks_",
+            "type": "address[]"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": false,
+            "internalType": "address",
+            "name": "agent",
+            "type": "address"
+          }
+        ],
+        "name": "AgentUpdated",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "user",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "Deposited",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "peak",
+            "type": "uint256"
+          }
+        ],
+        "name": "Paused",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "decisionId",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "portfolioValue",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint8",
+            "name": "reasonCode",
+            "type": "uint8"
+          }
+        ],
+        "name": "Rebalanced",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [],
+        "name": "Unpaused",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "user",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "Withdrawn",
+        "type": "event"
+      },
+      {
+        "inputs": [],
+        "name": "agent",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "decisionCount",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "name": "decisions",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "timestamp",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "portfolioValue",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint8",
+            "name": "reasonCode",
+            "type": "uint8"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "deposit",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          }
+        ],
+        "name": "getDecision",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "timestamp",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint16[]",
+            "name": "weightsBps",
+            "type": "uint16[]"
+          },
+          {
+            "internalType": "int256[]",
+            "name": "momentum",
+            "type": "int256[]"
+          },
+          {
+            "internalType": "uint8",
+            "name": "reasonCode",
+            "type": "uint8"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "holdings",
+        "outputs": [
+          {
+            "internalType": "address[]",
+            "name": "tokens",
+            "type": "address[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "balances",
+            "type": "uint256[]"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "isStock",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "maxAllocationBps",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "maxDrawdownBps",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "oracle",
+        "outputs": [
+          {
+            "internalType": "contract MockStockOracle",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "owner",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "paused",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "peakValue",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "portfolioValue",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "rebalance",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "agent_",
+            "type": "address"
+          }
+        ],
+        "name": "setAgent",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "maxAllocBps",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxDdBps",
+            "type": "uint256"
+          }
+        ],
+        "name": "setGuardrails",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "stockCount",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "name": "stocks",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "unpause",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "usd",
+        "outputs": [
+          {
+            "internalType": "contract MockERC20",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "withdrawUsd",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ]
+  }
+}
